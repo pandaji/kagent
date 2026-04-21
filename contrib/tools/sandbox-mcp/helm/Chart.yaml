@@ -1,0 +1,9 @@
+apiVersion: v2
+name: sandbox-mcp
+description: MCP tool server wrapping the agent-sandbox SDK for isolated code execution
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+sources:
+  - https://github.com/kagent-dev/kagent
+  - https://github.com/kubernetes-sigs/agent-sandbox

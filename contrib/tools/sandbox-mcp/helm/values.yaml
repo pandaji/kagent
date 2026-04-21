@@ -1,0 +1,39 @@
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  repository: ghcr.io/kagent-dev/kagent/sandbox-mcp-server
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+replicaCount: 1
+
+service:
+  port: 8080
+
+env:
+  sandboxNamespace: "kagent"
+  sessionTtl: "60m"
+  sessionGcInterval: "5m"
+  sandboxReadyTimeout: "3m"
+  gatewayName: ""
+  gatewayNamespace: ""
+  logLevel: "info"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+securityContext:
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+
+nodeSelector: {}
+tolerations: []

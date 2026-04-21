@@ -1,0 +1,13 @@
+apiVersion: kagent.dev/v1alpha2
+kind: RemoteMCPServer
+metadata:
+  name: {{ include "sandbox-mcp.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "sandbox-mcp.labels" . | nindent 4 }}
+spec:
+  description: "Isolated code execution sandboxes — one per SandboxTemplate per agent session"
+  protocol: STREAMABLE_HTTP
+  url: "http://{{ include "sandbox-mcp.fullname" . }}.{{ .Release.Namespace }}:{{ .Values.service.port }}/mcp"
+  timeout: 60s
+  terminateOnClose: true
